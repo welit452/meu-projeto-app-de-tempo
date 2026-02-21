@@ -1,0 +1,94 @@
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: linear-gradient(to right, #4facfe, #00f2fe);
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: white;
+    transition: 0.5s;
+}
+
+.container {
+    background: rgba(255,255,255,0.15);
+    padding: 25px;
+    border-radius: 25px;
+    text-align: center;
+    backdrop-filter: blur(15px);
+    width: 360px;
+    max-width: 95%;
+}
+
+h1 { margin-bottom: 20px; font-size: 1.8em; }
+
+.busca {
+    display: flex;
+    gap: 10px;
+    position: relative;
+}
+
+.input-cidade {
+    flex: 1;
+    padding: 12px 15px;
+    border-radius: 12px;
+    border: none;
+    font-size: 1em;
+}
+
+button {
+    padding: 12px 15px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1em;
+}
+
+.botao-busca { background: white; color: black; }
+.botao-gps { background: #ffd200; color: black; }
+
+.sugestoes {
+    list-style: none;
+    padding: 0;
+    margin: 5px 0 0 0;
+    background: rgba(255,255,255,0.95);
+    color: black;
+    border-radius: 10px;
+    max-height: 160px;
+    overflow-y: auto;
+    position: absolute;
+    top: 50px;
+    left: 0;
+    right: 0;
+    z-index: 10;
+}
+
+.sugestoes li { padding: 10px; cursor: pointer; }
+.sugestoes li:hover { background: #ddd; }
+
+.loader {
+    border: 5px solid rgba(255,255,255,0.3);
+    border-top: 5px solid white;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    margin: 20px auto;
+    display: none;
+    animation: girar 1s linear infinite;
+}
+@keyframes girar { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+.imagem-clima {
+    width: 100%;
+    height: 250px; /* altura visível */
+    background-size: cover;
+    background-position: center;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    transition: 0.5s ease;
+}
+.resultado { margin-top: 10px; }
+.clima-principal { display: flex; align-items: center; justify-content: center; gap: 15px; }
+.clima-principal img { width: 80px; height: 80px; }
+.info-extra p { margin: 5px 0; display: flex; align-items: center; gap: 8px; justify-content: center; }
